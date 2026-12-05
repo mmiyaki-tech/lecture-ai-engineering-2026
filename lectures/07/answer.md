@@ -118,9 +118,85 @@ website_bucket_name = "simplechat-web-ad15ef0211be46a1fa359af512"
 <!-- 基礎・実装・発展1・発展2の順に進め、できたところまで書いて提出します。 -->
 
 - どこまで進んだか：基礎
-- やったこと：
+- やったこと：初回デプロイを完了し、動作を確かめた。
 - 基礎の記録（動作・公開範囲・構成・月額試算。実装・発展1・発展2 は下の欄に書きます）：
+
+  | 構成 | 「演習で作るアプリ」の表の役割が、どのリソースにあたるか（`terraform state list` で一覧を表示できます） |
+  | 月額試算 | 下の手順で計算した、推論の月額と、その前提 |
+  - 動作：Lambda のログ を確認した
+    - 時刻：質問を送信した直後のLambda実行時刻
+      2026-12-05T12:26:16.387000+00:00 2026/12/05/[$LATEST]
+      2026-12-05T12:26:19.827000+00:00 2026/12/05/[$LATEST]
+      2026-12-05T12:27:38.212000+00:00 2026/12/05/[$LATEST]
+      2026-12-05T12:27:38.951000+00:00 2026/12/05/[$LATEST]
+      2026-12-05T12:27:38.968000+00:00 2026/12/05/[$LATEST]
+      2026-12-05T12:27:44.460000+00:00 2026/12/05/[$LATEST]
+      2026-12-05T12:27:45.405000+00:00 2026/12/05/[$LATEST]
+      2026-12-05T12:27:45.407000+00:00 2026/12/05/[$LATEST]
+      2026-12-05T12:27:55.314000+00:00 2026/12/05/[$LATEST]
+      2026-12-05T12:27:56.328000+00:00 2026/12/05/[$LATEST]
+      2026-12-05T12:27:56.348000+00:00 2026/12/05/[$LATEST]
+      2026-12-05T12:28:20.107000+00:00 2026/12/05/[$LATEST]
+      2026-12-05T12:28:21.161000+00:00 2026/12/05/[$LATEST]
+      2026-12-05T12:28:21.163000+00:00 2026/12/05/[$LATEST]
+      2026-12-05T12:28:38.823000+00:00 2026/12/05/[$LATEST]
+      2026-12-05T12:28:40.659000+00:00 2026/12/05/[$LATEST]
+      2026-12-05T12:28:40.661000+00:00 2026/12/05/[$LATEST]
+      2026-12-05T12:29:09.470000+00:00 2026/12/05/[$LATEST]
+      2026-12-05T12:29:10.768000+00:00 2026/12/05/[$LATEST]
+      2026-12-05T12:29:56.947000+00:00 2026/12/05/[$LATEST]
+      2026-12-05T12:29:57.929000+00:00 2026/12/05/[$LATEST]
+      2026-12-05T12:29:57.931000+00:00 2026/12/05/[$LATEST]
+      2026-12-05T12:31:14.365000+00:00 2026/12/05/[$LATEST]
+      2026-12-05T12:31:16.676000+00:00 2026/12/05/[$LATEST]
+      2026-12-05T12:31:16.689000+00:00 2026/12/05/[$LATEST]
+      2026-12-05T12:32:21.088000+00:00 2026/12/05/[$LATEST]
+      2026-12-05T12:32:23.902000+00:00 2026/12/05/[$LATEST]
+      2026-12-05T12:32:23.909000+00:00 2026/12/05/[$LATEST]
+
+
+    - モデル：Amazon Nova Lite（us.amazon.nova-lite-v1:0）
+    - トークン数：ログに表示された入力・出力トークン数
+      "usage": {"inputTokens": 3, "outputTokens": 35, "totalTokens": 38
+      "usage": {"inputTokens": 45, "outputTokens": 64, "totalTokens": 109,
+      "usage": {"inputTokens": 116, "outputTokens": 108, "totalTokens": 224,
+      "usage": {"inputTokens": 232, "outputTokens": 159, "totalTokens": 391,
+      "usage": {"inputTokens": 399, "outputTokens": 120, "totalTokens": 519,
+      "usage": {"inputTokens": 527, "outputTokens": 294, "totalTokens": 821,
+      "usage": {"inputTokens": 833, "outputTokens": 110, "totalTokens": 943,
+      "usage": {"inputTokens": 955, "outputTokens": 154, "totalTokens": 1109,
+      "usage": {"inputTokens": 1123, "outputTokens": 274, "totalTokens": 1397,
+      "usage": {"inputTokens": 1423, "outputTokens": 419, "totalTokens": 1842,
+    - 実行時間：Lambda の実行時間
+      Duration: 5221.84 ms    Billed Duration: 5568 ms　Init Duration: 345.62 ms
+      Duration: 757.02 ms     Billed Duration: 758 ms
+      Duration: 946.79 ms     Billed Duration: 947 ms
+      Duration: 1034.02 ms    Billed Duration: 1035 ms
+      Duration: 1086.21 ms    Billed Duration: 1087 ms
+      Duration: 1838.38 ms    Billed Duration: 1839 ms
+      Duration: 1298.58 ms    Billed Duration: 1299 ms
+      Duration: 1022.32 ms    Billed Duration: 1023 ms
+      Duration: 2323.53 ms    Billed Duration: 2324 ms
+      Duration: 2828.43 ms    Billed Duration: 2829 ms
+    - メモリサイズ：Lambda のメモリの使用量
+      Memory Size: 128 MB     Max Memory Used: 92 MB
+      Memory Size: 128 MB     Max Memory Used: 92 MB
+      Memory Size: 128 MB     Max Memory Used: 92 MB
+      Memory Size: 128 MB     Max Memory Used: 92 MB
+      Memory Size: 128 MB     Max Memory Used: 92 MB
+      Memory Size: 128 MB     Max Memory Used: 92 MB
+      Memory Size: 128 MB     Max Memory Used: 92 MB
+      Memory Size: 128 MB     Max Memory Used: 92 MB
+      Memory Size: 128 MB     Max Memory Used: 92 MB
+      Memory Size: 128 MB     Max Memory Used: 92 MB
+         
+  - 公開範囲
+    - 画面URL: CloudFrontのURLはブラウザからアクセスでき、ログイン画面までは表示される。ただし、ログインせずにチャットを利用したり、回答を取得したりすることはできない。
+    - サインアップ・ログイン: Terraformの `allowed_emails` に指定したメールアドレスの利用者をCognitoに登録・管理する。登録したメールアドレスのユーザのみ、サインアップ、ログインできる。
+    - API: チャットAPIはAPI Gatewayの `/chat` エンドポイントで提供。認証トークンを付けずにリクエストできない（HTTP 401のエラー）。チャット機能とAPI利用はCognitoに登録されたユーザのみログイン・利用可能
 - AI ツールを使った箇所と、自分で確かめた範囲：
+　AI ツールを使った箇所: メールに仮パスワード・再発行が届かなかったため、コードで仮パスワードで実行・パスワード登録する方法を相談しながら演習を行なった。
+ 自分で確かめた範囲：上記以外
 - 気づき・疑問：
 
 ### 実装 の記録
