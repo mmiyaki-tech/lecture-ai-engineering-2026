@@ -198,7 +198,7 @@ website_bucket_name = "simplechat-web-ad15ef0211be46a1fa359af512"
     | 画面ファイルの保存 | Amazon S3 | `aws_s3_bucket.website`|
     | 利用者の認証 | Amazon Cognito | `aws_cognito_user_pool.chatbot` |
     | API の入口 | Amazon API Gateway | `aws_api_gateway_rest_api.chatbot` |
-    | アプリの処理 | AWS Lambda（Python） | ``aws_lambda_function.chat` |
+    | アプリの処理 | AWS Lambda（Python） | `aws_lambda_function.chat` |
     | 回答の生成 | Amazon Bedrock（Amazon Nova Lite） | LambdaからAmazon BedrockのNova Liteを呼び出す |
     | ログ | Amazon CloudWatch Logs | `aws_cloudwatch_log_group.chat_lambda` |
   - 月額試算: 下の手順で計算した、推論の月額と、その前提
